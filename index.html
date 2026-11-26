@@ -311,6 +311,32 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .bar .lbl { align-items: flex-end; }
 @media (max-width: 860px) { .featured { grid-template-columns: 1fr; } }
 
+/* Challenges */
+#challenges { border-top: 1px solid var(--line); }
+.beetle .bars { gap: .6rem; }
+.beetle .bar .lbl b { font: 500 .95rem/1 var(--mono); }
+.beetle .bar .fill { background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.beetle .bar.good .fill { background: var(--hema); }
+.chart-wrap { position: relative; }
+.beetle-chart { width: 100%; height: auto; overflow: visible; }
+.beetle-chart .g { stroke: var(--line); stroke-width: 1; }
+.beetle-chart .ax { fill: var(--muted); font: 500 14px var(--mono); }
+.beetle-chart .lbl { fill: var(--ink); font: 600 15px var(--mono); }
+.beetle-chart .ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.beetle-chart .line { fill: none; stroke: var(--hema); stroke-width: 2; stroke-linejoin: round; }
+.beetle-chart .dot { fill: var(--surface); stroke: var(--hema); stroke-width: 2; }
+.beetle-chart .dot.best { fill: var(--eosin); stroke: var(--surface); }
+.beetle-chart .hit { fill: transparent; cursor: pointer; }
+.beetle-chart .pt:hover .dot, .beetle-chart .pt:focus .dot { fill: var(--hema); }
+.beetle-chart .pt:focus { outline: none; }
+.beetle-chart .pt:focus-visible .hit { stroke: var(--hema); stroke-width: 1.5; }
+.chart-tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none; white-space: nowrap; font: 500 .78rem/1 var(--mono); padding: .45rem .6rem; border-radius: 8px; background: var(--ink); color: var(--bg); }
+@media (max-width: 600px) { .beetle-chart .ax { font-size: 22px; } .beetle-chart .lbl { font-size: 23px; } }
+details.data { font-size: .85rem; color: var(--muted); }
+details.data summary { cursor: pointer; padding: .35rem 0; }
+details.data table { border-collapse: collapse; font: .8rem/1.5 var(--mono); margin-top: .35rem; }
+details.data th, details.data td { text-align: left; padding: .15rem 1.25rem .15rem 0; border-bottom: 1px solid var(--line); }
+
 /* Toolkit */
 .toolkit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
 .tool-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); align-items: baseline; }
@@ -367,6 +393,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#research">Research</a></li>
+      <li><a href="#challenges">Challenges</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -581,6 +608,48 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </div>
   </section>
 
+  <!-- Challenges -->
+  <section id="challenges" aria-labelledby="chal-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Challenges</span>
+        <h2 id="chal-h">Ranked <em>1st</em> on the BEETLE breast-cancer segmentation challenge.</h2>
+        <p class="lead">As of 26 November 2026, my entry leads the <a href="https://beetle.grand-challenge.org/evaluation/beetle/leaderboard/" target="_blank" rel="noopener">BEETLE leaderboard</a> with an overall Dice of 0.9288, 1st of 44 participants and 244 submissions.</p>
+      </div>
+      <article class="card featured beetle reveal" aria-labelledby="beetle-h">
+        <div class="copy">
+          <span class="badge">1st of 44 · Grand Challenge</span>
+          <h3 id="beetle-h">BEETLE</h3>
+          <p><a href="https://beetle.grand-challenge.org/" target="_blank" rel="noopener">BEETLE</a>, from Radboud University Medical Center, asks a model to segment H&amp;E-stained breast-cancer tissue into four classes. Training data comes from 587 slides, three hospitals and seven scanner types. The hidden test set comes from <strong style="color:var(--ink);font-weight:500">three other hospitals and three other scanners</strong>, so the real test is generalising to clinical sites the model has never seen.</p>
+          <p><strong style="color:var(--ink);font-weight:500">Approach:</strong> an ensemble of three pathology foundation encoders adapted with LoRA, five cross-validation folds each, with rotation test-time augmentation.</p>
+          <div class="bars" aria-label="Dice score by tissue class"><div class="bar good"><div class="lbl"><span>Overall</span><b>0.9288</b></div><div class="track"><div class="fill" style="width:92.9%"></div></div></div><div class="bar"><div class="lbl"><span>Other tissue</span><b>0.9619</b></div><div class="track"><div class="fill" style="width:96.2%"></div></div></div><div class="bar"><div class="lbl"><span>Invasive epithelium</span><b>0.8757</b></div><div class="track"><div class="fill" style="width:87.6%"></div></div></div><div class="bar"><div class="lbl"><span>Non-invasive epithelium</span><b>0.8452</b></div><div class="track"><div class="fill" style="width:84.5%"></div></div></div><div class="bar"><div class="lbl"><span>Necrosis</span><b>0.7363</b></div><div class="track"><div class="fill" style="width:73.6%"></div></div></div></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://beetle.grand-challenge.org/evaluation/beetle/leaderboard/" target="_blank" rel="noopener">Leaderboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn" href="https://arxiv.org/abs/2510.02037" target="_blank" rel="noopener">Benchmark paper</a>
+          </div>
+        </div>
+        <figure class="evidence" style="margin:0">
+          <figcaption class="k">Best overall Dice across my submissions, 5 Oct – 21 Nov 2026</figcaption>
+          <div class="chart-wrap">
+          <svg viewBox="0 0 600 300" role="img" aria-labelledby="beetle-chart-t" class="beetle-chart">
+            <title id="beetle-chart-t">Best overall Dice over time: 0.8666 at the first submission on 5 October 2026, rising to 0.9288 on 21 November 2026, above the 0.9272 of the current 2nd place.</title>
+            <line x1="48" x2="580" y1="266.0" y2="266.0" class="g"/><text x="40" y="270.0" text-anchor="end" class="ax">0.86</text><line x1="48" x2="580" y1="204.0" y2="204.0" class="g"/><text x="40" y="208.0" text-anchor="end" class="ax">0.88</text><line x1="48" x2="580" y1="142.0" y2="142.0" class="g"/><text x="40" y="146.0" text-anchor="end" class="ax">0.90</text><line x1="48" x2="580" y1="80.0" y2="80.0" class="g"/><text x="40" y="84.0" text-anchor="end" class="ax">0.92</text><line x1="48" x2="580" y1="18.0" y2="18.0" class="g"/><text x="40" y="22.0" text-anchor="end" class="ax">0.94</text><text x="48.0" y="297" text-anchor="middle" class="ax">5 Oct</text><text x="206.5" y="297" text-anchor="middle" class="ax">19 Oct</text><text x="364.9" y="297" text-anchor="middle" class="ax">2 Nov</text><text x="523.4" y="297" text-anchor="middle" class="ax">16 Nov</text><line x1="48" x2="580" y1="57.7" y2="57.7" class="ref"/><text x="54" y="51.7" class="ax">2nd place today · 0.9272</text>
+            <polyline points="48.0,245.5 59.3,245.5 59.3,231.6 59.3,231.6 59.3,222.6 82.0,222.6 82.0,146.0 93.3,146.0 93.3,144.5 217.8,144.5 217.8,143.2 297.0,143.2 297.0,124.9 331.0,124.9 331.0,103.6 364.9,103.6 364.9,97.0 376.3,97.0 376.3,94.3 410.2,94.3 410.2,92.7 410.2,92.7 410.2,90.5 534.7,90.5 534.7,82.5 546.0,82.5 546.0,75.7 557.4,75.7 557.4,60.5 580.0,60.5 580.0,52.7" class="line"/>
+            <g class="pt" tabindex="0" data-tip="5 Oct · Dice 0.8666"><circle cx="48.0" cy="245.5" r="11" class="hit"/><circle cx="48.0" cy="245.5" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="6 Oct · Dice 0.8740"><circle cx="59.3" cy="222.6" r="11" class="hit"/><circle cx="59.3" cy="222.6" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="6 Oct · Dice 0.8711"><circle cx="59.3" cy="231.6" r="11" class="hit"/><circle cx="59.3" cy="231.6" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="8 Oct · Dice 0.8987"><circle cx="82.0" cy="146.0" r="11" class="hit"/><circle cx="82.0" cy="146.0" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="8 Oct · Dice 0.8719"><circle cx="82.0" cy="229.1" r="11" class="hit"/><circle cx="82.0" cy="229.1" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="9 Oct · Dice 0.8992"><circle cx="93.3" cy="144.5" r="11" class="hit"/><circle cx="93.3" cy="144.5" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="9 Oct · Dice 0.8876"><circle cx="93.3" cy="180.4" r="11" class="hit"/><circle cx="93.3" cy="180.4" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="16 Oct · Dice 0.8984"><circle cx="172.5" cy="147.0" r="11" class="hit"/><circle cx="172.5" cy="147.0" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="20 Oct · Dice 0.8996"><circle cx="217.8" cy="143.2" r="11" class="hit"/><circle cx="217.8" cy="143.2" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="27 Oct · Dice 0.9055"><circle cx="297.0" cy="124.9" r="11" class="hit"/><circle cx="297.0" cy="124.9" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="30 Oct · Dice 0.9124"><circle cx="331.0" cy="103.6" r="11" class="hit"/><circle cx="331.0" cy="103.6" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="2 Nov · Dice 0.9145"><circle cx="364.9" cy="97.0" r="11" class="hit"/><circle cx="364.9" cy="97.0" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="3 Nov · Dice 0.9154"><circle cx="376.3" cy="94.3" r="11" class="hit"/><circle cx="376.3" cy="94.3" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="6 Nov · Dice 0.9166"><circle cx="410.2" cy="90.5" r="11" class="hit"/><circle cx="410.2" cy="90.5" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="6 Nov · Dice 0.9159"><circle cx="410.2" cy="92.7" r="11" class="hit"/><circle cx="410.2" cy="92.7" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="16 Nov · Dice 0.9158"><circle cx="523.4" cy="93.0" r="11" class="hit"/><circle cx="523.4" cy="93.0" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="16 Nov · Dice 0.9154"><circle cx="523.4" cy="94.3" r="11" class="hit"/><circle cx="523.4" cy="94.3" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="17 Nov · Dice 0.9192"><circle cx="534.7" cy="82.5" r="11" class="hit"/><circle cx="534.7" cy="82.5" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="18 Nov · Dice 0.9214"><circle cx="546.0" cy="75.7" r="11" class="hit"/><circle cx="546.0" cy="75.7" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="19 Nov · Dice 0.9263"><circle cx="557.4" cy="60.5" r="11" class="hit"/><circle cx="557.4" cy="60.5" r="4" class="dot"/></g><g class="pt" tabindex="0" data-tip="21 Nov · Dice 0.9288"><circle cx="580.0" cy="52.7" r="11" class="hit"/><circle cx="580.0" cy="52.7" r="6" class="dot best"/></g>
+            <text x="572.0" y="40.7" text-anchor="end" class="lbl">1st · 0.9288</text>
+          </svg>
+            <div class="chart-tip" role="status" aria-live="polite" hidden></div>
+          </div>
+          <details class="data">
+            <summary>Show the data</summary>
+            <table><thead><tr><th scope="col">Submitted</th><th scope="col">Overall Dice</th></tr></thead><tbody><tr><td>5 Oct</td><td>0.8666</td></tr><tr><td>6 Oct</td><td>0.8711</td></tr><tr><td>6 Oct</td><td>0.8740</td></tr><tr><td>8 Oct</td><td>0.8719</td></tr><tr><td>8 Oct</td><td>0.8987</td></tr><tr><td>9 Oct</td><td>0.8876</td></tr><tr><td>9 Oct</td><td>0.8992</td></tr><tr><td>16 Oct</td><td>0.8984</td></tr><tr><td>20 Oct</td><td>0.8996</td></tr><tr><td>27 Oct</td><td>0.9055</td></tr><tr><td>30 Oct</td><td>0.9124</td></tr><tr><td>2 Nov</td><td>0.9145</td></tr><tr><td>3 Nov</td><td>0.9154</td></tr><tr><td>6 Nov</td><td>0.9159</td></tr><tr><td>6 Nov</td><td>0.9166</td></tr><tr><td>16 Nov</td><td>0.9154</td></tr><tr><td>16 Nov</td><td>0.9158</td></tr><tr><td>17 Nov</td><td>0.9192</td></tr><tr><td>18 Nov</td><td>0.9214</td></tr><tr><td>19 Nov</td><td>0.9263</td></tr><tr><td>21 Nov</td><td>0.9288</td></tr></tbody></table>
+          </details>
+          <p class="note">Dots are individual submissions; the line is my best score so far. Benchmark: Lems C. et al., <a href="https://arxiv.org/abs/2510.02037" target="_blank" rel="noopener">arXiv:2510.02037</a> (2025).</p>
+        </figure>
+      </article>
+    </div>
+  </section>
+
   <!-- Projects -->
   <section id="projects" aria-labelledby="proj-h">
     <div class="wrap">
@@ -691,6 +760,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="card reveal">
           <h3 class="k">Awards</h3>
           <ul class="list">
+            <li><b>1st place, BEETLE Grand Challenge</b><span>2026 · breast-cancer segmentation, 44 participants</span></li>
             <li><b>Waterloo.AI Graduate Scholarship</b><span>2021 · merit-based</span></li>
             <li><b>PhD Fellowship, University of Waterloo</b><span>2019 · $96K over four years</span></li>
             <li><b>Best M.Sc. Student Award</b><span>2016 · Tehran University of Medical Sciences</span></li>
@@ -805,6 +875,25 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       navigator.clipboard.writeText(text).then(done, function () { status.textContent = text; });
     } else { status.textContent = text; }
   });
+
+  // BEETLE chart: tooltip on hover or keyboard focus
+  var tip = document.querySelector('.chart-tip');
+  if (tip) {
+    var wrap = tip.parentNode, svg = wrap.querySelector('svg');
+    var show = function (g) {
+      var c = g.querySelector('.dot'), r = svg.getBoundingClientRect(), k = r.width / svg.viewBox.baseVal.width;
+      tip.textContent = g.getAttribute('data-tip');
+      tip.style.left = (c.cx.baseVal.value * k) + 'px';
+      tip.style.top = (c.cy.baseVal.value * k) + 'px';
+      tip.hidden = false;
+    };
+    svg.querySelectorAll('.pt').forEach(function (g) {
+      g.addEventListener('mouseenter', function () { show(g); });
+      g.addEventListener('focus', function () { show(g); });
+      g.addEventListener('mouseleave', function () { tip.hidden = true; });
+      g.addEventListener('blur', function () { tip.hidden = true; });
+    });
+  }
 
   // ---- Hero: an inference patch scanning a real TCGA slide ----
   var canvas = document.getElementById('scan');
